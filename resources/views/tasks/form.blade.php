@@ -1,0 +1,5 @@
+<div class="panel form-panel"><form method="POST" action="{{ $action }}" class="form-stack">@csrf @if($method!=='POST')@method($method)@endif
+<label>عنوان وظیفه <span class="required">*</span><input name="title" value="{{ old('title',$task->title ?? '') }}" placeholder="مثلاً آماده‌سازی گزارش هفتگی" maxlength="255" required></label>
+<label>توضیحات<textarea name="description" rows="5" placeholder="جزئیات و توضیحات مربوط به این وظیفه...">{{ old('description',$task->description ?? '') }}</textarea></label>
+<label>واگذاری به<select name="assigned_to"><option value="">فعلاً به کسی واگذار نشود</option>@foreach($users as $person)<option value="{{ $person->id }}" @selected((string)old('assigned_to',$task->assigned_to ?? '')===(string)$person->id)>{{ $person->name }} — {{ $person->email }}</option>@endforeach</select></label>
+<div class="form-actions"><button class="button button-primary">{{ $submitLabel }} <span>←</span></button><a class="button button-ghost" href="{{ route('dashboard') }}">انصراف</a></div></form></div>

@@ -1,0 +1,88 @@
+
+@baseUrl = http://127.0.0.1:8000
+@tokenAli = PASTE_ALI_TOKEN_HERE
+@taskId = 2
+@saraId = 2
+@tokenSara = PASTE_SARA_TOKEN_HERE
+POST {{baseUrl}}/api/register
+Content-Type: application/json
+Accept: application/json
+
+{
+    "name": "Ali",
+    "email": "ali@example.com",
+    "password": "12345678",
+    "password_confirmation": "12345678"
+}
+POST {{baseUrl}}/api/login
+Content-Type: application/json
+Accept: application/json
+
+{
+    "email": "ali@example.com",
+    "password": "12345678"
+}
+POST {{baseUrl}}/api/tasks
+Content-Type: application/json
+Accept: application/json
+Authorization: Bearer {{tokenAli}}
+
+{
+    "title": "Complete Laravel Project",
+    "description": "Implement and test Task Manager API",
+    "assigned_to": null
+}
+GET {{baseUrl}}/api/tasks
+Accept: application/json
+Authorization: Bearer {{tokenAli}}
+GET {{baseUrl}}/api/tasks/{{taskId}}
+Accept: application/json
+Authorization: Bearer {{tokenAli}}
+PUT {{baseUrl}}/api/tasks/{{taskId}}
+Content-Type: application/json
+Accept: application/json
+Authorization: Bearer {{tokenAli}}
+
+{
+    "title": "Complete Laravel Task Manager API",
+    "description": "Build and test all Laravel API endpoints"
+}
+PATCH {{baseUrl}}/api/tasks/{{taskId}}/status
+Content-Type: application/json
+Accept: application/json
+Authorization: Bearer {{tokenAli}}
+
+{
+    "status": "done"
+}
+GET {{baseUrl}}/api/tasks?status=pending
+Accept: application/json
+Authorization: Bearer {{tokenAli}}
+PUT {{baseUrl}}/api/tasks/{{taskId}}
+Content-Type: application/json
+Accept: application/json
+Authorization: Bearer {{tokenAli}}
+
+{
+    "assigned_to": {{saraId}}
+}
+GET {{baseUrl}}/api/tasks?assigned_to={{saraId}}
+Accept: application/json
+Authorization: Bearer {{tokenAli}}
+DELETE {{baseUrl}}/api/tasks/{{taskId}}
+Accept: application/json
+Authorization: Bearer {{tokenAli}}
+POST {{baseUrl}}/api/logout
+Accept: application/json
+Authorization: Bearer {{tokenAli}}
+POST {{baseUrl}}/api/login
+Content-Type: application/json
+Accept: application/json
+
+{
+    "email": "sara@example.com",
+    "password": "Password123"
+}
+GET {{baseUrl}}/api/tasks/2
+Accept: application/json
+Authorization: Bearer {{tokenSara}}
